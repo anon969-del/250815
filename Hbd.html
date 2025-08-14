@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Ma'am Gellian</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      background-image: url("https://i.ibb.co/nM107rBF/1-20250814-225516-0000.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #880e4f;
+      overflow-x: hidden;
+    }
+
+    /* 🎀 Header Banner with Ribbon */
+    .header-banner {
+      position: relative;
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: auto;
+      padding: 20px;
+    }
+
+    .wave-bg {
+      position: absolute;
+      background-color: rgba(255, 182, 193, 0.85);
+      border-radius: 25px;
+      width: 0;
+      height: 100%;
+      z-index: 0;
+      animation: expandBg 3s ease forwards;
+      box-shadow: 0 4px 12px rgba(136, 14, 79, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    @keyframes expandBg {
+      0% { width: 0; opacity: 0; }
+      50% { width: 60%; opacity: 0.6; }
+      100% { width: 90%; opacity: 1; }
+    }
+
+    .header {
+      font-size: 45px;
+      font-family: 'Pacifico', cursive;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      z-index: 1;
+    }
+
+    .wave {
+      display: inline-block;
+      animation: waveIn 1s ease forwards;
+      animation-delay: calc(var(--i) * 0.1s);
+      opacity: 0;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes waveIn {
+      0% { transform: translateY(20px); opacity: 0; color: #fff; }
+      100% { transform: translateY(0); opacity: 1; color: #d81b60; }
+    }
+
+    /* 🎞️ Swiper Styles */
+    .swiper {
+      width: 90%;
+      max-width: 600px;
+      margin: 50px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .swiper-slide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: #fff0f6;
+    }
+
+    .swiper-slide img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.5s ease;
+      border-radius: 10px;
+    }
+
+    .swiper-slide-active img {
+      transform: scale(1.05);
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-style: italic;
+      font-size: 16px;
+      color: #880e4f;
+      background-color: rgba(255, 228, 225, 0.8);
+      padding: 5px;
+      border-radius: 8px;
+    }
+
+    /* 💌 Photo Grid Styles */
+    .photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    .photo-frame {
+      background-color: rgba(255, 228, 225, 0.9);
+      border: 2px dashed #d81b60;
+      border-radius: 15px;
+      padding: 10px;
+      width: 200px;
+      height: auto;
+      box-shadow: 0 4px 8px rgba(136, 14, 79, 0.2);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      animation: fadeInUp 1.5s ease forwards;
+      opacity: 0;
+    }
+
+    .photo-frame:hover {
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+
+    .photo-frame img {
+      max-width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-frame.clicked img {
+      transform: scale(1.2);
+    }
+
+    .label {
+      font-size: 14px;
+      color: #880e4f;
+      background-color: #f8bbd0;
+      padding: 6px;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: none;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .photo-frame.clicked .label {
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ✨ Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      animation: sparkleFloat 6s infinite ease-in-out;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes sparkleFloat {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { transform: translateY(-100px) scale(1.2); opacity: 0.4; }
+      100% { transform: translateY(0) scale(1); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🎀 Header with Ribbon and Sparkles -->
+  <div class="header-banner">
+    <div class="wave-bg"></div>
+    <div class="header">
+      <span class="wave">H</span><span class="wave">a</span><span class="wave">p</span><span class="wave">p</span><span class="wave">y</span>
+      <span class="wave">&nbsp;</span><span class="wave">B</span><span class="wave">i</span><span class="wave">r</span><span class="wave">t</span><span class="wave">h</span>
+      <span class="wave">d</span><span class="wave">a</span><span class="wave">y</span><span class="wave">&nbsp;</span><span class="wave">M</span>
+      <span class="wave">a</span><span class="wave">'</span><span class="wave">a</span><span class="wave">m</span><span class="wave">&nbsp;</span>
+      <span class="wave">G</span><span class="wave">e</span><span class="wave">l</span><span class="wave">l</span><span class="wave">i</span>
+      <span class="wave">a</span><span class="wave">n</span><span class="wave">🎀</span>
+    </div>
+    <!-- ✨ Sparkles -->
+    <div class="sparkle" style="top: 10px; left: 20%; animation-delay: 0s;"></div>
+    <div class="sparkle" style="top: 20px; left: 40%; animation-delay: 1s;"></div>
+    <div class="sparkle" style="top: 30px; left: 60%; animation-delay: 2s;"></div>
+    <div class="sparkle" style="top: 40px; left: 80%; animation-delay: 3s;"></div>
+  </div>
+
+  <!-- 🎞️ Swiper Carousel Section -->
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img src="https://i.ibb.co/LTD0L2H/IMG-20250814-230427-065.jpg" alt="Photo 1">
+        <div class="caption"></div>
+      </div>
+      <div class="swiper-slide">
+        <img src="https://i.ibb.co/4bJSQcP/received-1108010944725556.jpg" alt="Photo 2">
+        <div class="caption"></div>
+      </div>
+      <div class="swiper-slide">
+        <img src="https://i.ibb.co/0VD9z2gW/IMG-20250814-230028-774.jpg" alt="Photo 3">
+        <div class="caption"></div>
+      </div>
+      <div class="swiper-slide">
+        <img src="https://i.ibb.co/wFBWXQKv/IMG-20250814-230331-179.jpg" alt="Photo 4">
+        <div class="caption"></div>
+      </div>
+      <div class="swiper-slide">
+        <img src="https://i.ibb.co/HTZBCfMZ/IMG-20250814-230220-422.jpg" alt="Photo 5">
+        <div class="caption"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 💌 Photo Grid Section -->
+  <div class="photo-grid">
+    <div class="photo-frame" onclick="toggleZoom(this)">
+      <img src="https://i.ibb.co/1G6YZYBS/received-676636428728525.jpg" alt="Gift 1">
+      <div class="label">"Never be so kind, you forget to be clever; Never be so clever, you forget to be kind.” — Marjorie
+        <p>
+        Ma’am Gellian 🎀, you are the living verse of this lyric. Your kindness is soft like moonlight, strong like the tide. Your presence is like a gentle rain that nourishes our minds, you teach us with a lot of patience that stretches beyond the clock, and a heart that understands us, even when we don’t know how to say what we feel. Ma'am Gellian, you make learning feel like home.
+      </p></div>
+    </div>
+    <div class="photo-frame" onclick="toggleZoom(this)">
+      <img src="https://i.ibb.co/Q7Z8bTc1/received-2136067940218845.jpg" alt="Gift 2">
+      <div class="label">"Best believe I’m still bejeweled when I walk in the room, I can still make the whole place shimmer.” — Bejeweled  
+        <p>
+        You shimmer Ma’am—your humor dances with us, like the trending things on Tiktok, from the opm songs that made us relapse bigla and the way you make everyone feel understood. You make the classroom sparkle with laughter and light, and we’re lucky to orbit your brilliance.
+        </p></div>
+    </div>
+    <div class="photo-frame" onclick="toggleZoom(this)">
+      <img src="https://i.ibb.co/ksZGw53h/received-4228042737407973.jpg" alt="Gift 3">
+      <div class="label"> “Long live all the mountains we moved, I had the time of my life fighting dragons with you.” — Long Live  
+        <p>
+        Happy birthday, Ma’am Gellian 🥳🥳🥳 You’ve helped us climb mountains of doubt and slay dragons of confusion. You’re not just our adviser—you’re our pahinga and tahanan. May your day be filled with the same joy, grace, and sparkle ✨ you bring to all of us. You’re the best, and we STEM 11 BLK. 2 Nicolaus Copernicus is grateful to have you.
+        </p></div>
+    </div>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const swiper = new Swiper(".mySwiper", {
+      loop: true,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+      },
+      effect: "slide",
+      speed: 800,
+    });
+
+    function toggleZoom(element) {
+      element.classList.toggle('clicked');
+    }
+  </script>
+</body>
+</html>
